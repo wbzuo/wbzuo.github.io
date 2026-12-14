@@ -1,0 +1,29 @@
+{
+  "name": "Wenbin Zuo (左文彬)",
+  "title": "Ph.D. Student · Tongji University",
+  "profileImage": "assets/portrait.jpg",
+  "brandLogo": "assets/wbzuo-logo.svg",
+  "descriptions": [
+    {
+      "icon": "openai",
+      "text": "Visual Perception & Neuro-Symbolic"
+    },
+    {
+      "icon": "sparkles",
+      "text": "Human–Computer Interaction · LV Group"
+    }
+  ],
+  "primaryLinks": [],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:wbzuo@tongji.edu.cn"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/wbzuo"
+    }
+  ]
+}

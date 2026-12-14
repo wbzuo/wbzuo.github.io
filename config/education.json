@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "institution": "Tongji University",
+      "degree": "Ph.D. in Intelligent Science and Technology",
+      "field": "LV Group · Visual Perception, Neuro-Symbolic Computing & HCI",
+      "period": "2025.09 – 2031.03 (Expected)",
+      "location": "Shanghai, China"
+    },
+    {
+      "institution": "Jiangxi University of Finance and Economics",
+      "degree": "B.S. in Software Engineering",
+      "period": "2021.09 – 2025.07",
+      "location": "Jiangxi, China"
+    }
+  ]
+}

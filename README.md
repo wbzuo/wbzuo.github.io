@@ -1,53 +1,134 @@
-# wbzuo.github.io
+# Anleeno Academic
 
-左文彬的个人学术主页。基于 [academic-homepage](https://github.com/luost26/academic-homepage)
-（MIT License, Copyright (c) 2024 Shitong Luo）修改，只保留单页布局。
+A customizable academic portfolio built with React and Vite, bringing your profile, research, experience, and projects together with interactive paper previews, an annotated PDF reader, and live paper recommendations.
 
-## 改内容改哪里
+Live demo: [www.anleeno.com](https://www.anleeno.com)
 
-日常更新基本只碰 `_data/profile.yml` 和 `_news/`：
+<p align="center">
+  <img src="public/demo.png" alt="Anleeno Academic homepage" width="100%" />
+</p>
 
-| 要改什么 | 改哪个文件 |
-|---|---|
-| 姓名、身份、简介、邮箱、社交链接 | `_data/profile.yml` |
-| 教育经历 / 工作经历 / 荣誉 / 学术服务 | `_data/profile.yml` |
-| News | `_news/` 一条一个文件 |
-| 论文 | `_publications/<年份>/` 一篇一个文件 |
-| 各板块显示开关、News 条数 | `_data/display.yml` |
-| 导航栏 | `_data/navigation.yml` |
-| 作者加粗与合作者链接 | `_data/authors.yml` |
-| 头像 | `assets/images/photos/portrait.jpg` |
-| 校徽 | `assets/images/badges/` |
+<p align="center">
+  <img src="public/demo2.png" alt="Paper preview" width="32%" />
+  <img src="public/demo3.png" alt="PDF reader" width="32%" />
+  <img src="public/demo4.png" alt="Paper recommendation" width="32%" />
+</p>
 
-**带 `published: false` 的是占位文件，不会出现在页面上。** 填好真实内容后删掉那一行。
+## Features
 
-## 本地预览
+- Built with **React 19** and **Vite 7**, with reusable components and configuration-driven content.
+- Fully responsive across desktop, tablet, and mobile, with adaptive navigation, publication layouts, experience timelines, and project cards.
+- Rich publication support, including paper links, research tags, one-click citation copying, and optional Google Scholar citation counts.
+- ✨ **Interactive paper previews** with configurable templates, research summaries, expandable figures, result visualizations, and original abstracts.
+- ✨ **Light and dark modes** follow your system preference. Use the sun or moon in the navigation bar to switch and remember your choice.
+- ✨ **Built-in PDF reader and annotations** with page navigation, zoom, text highlighting, freehand drawing, shapes, and text notes. Annotations can be saved locally in the browser.
+- ✨ **Live Related Papers** based on each publication's keywords, with links that open in the built-in PDF reader.
+- ✨ **Daily Papers** with configurable topic keywords and a More button to show up to eight papers. This section is optional.
+- Flexible project showcases for images and video, preserving original aspect ratios while maintaining a consistent card layout and hover-to-play interaction.
+- A refined interface with glass-effect navigation, smooth section scrolling, contextual color reflections, and a floating back-to-top control.
+- Centralized theme settings for coordinated text, accents, buttons, labels, borders, and surfaces without editing individual components.
+- JSON/JSONC configuration with schema validation and editor hints.
+- ESLint checks, automated tests, and GitHub Pages deployment through GitHub Actions.
+
+## Quick Start
+
+Node.js 22 or later is recommended.
 
 ```bash
-bundle install
-bundle exec jekyll build
-python3 -m http.server 4000 -d _site
+git clone https://github.com/Anleeno/anleeno-academic.git
+cd anleeno-academic
+npm install
+npm run dev
 ```
 
-`jekyll serve` 在 Ruby 3.x 下不可用（webrick 已移出标准库、pathutil 在文件监听中报错），
-用上面的 build + 静态服务代替。
+Other commands:
 
-## 与上游的差异
+| Command                     | Purpose                                   |
+| --------------------------- | ----------------------------------------- |
+| `npm run build`           | Build the website for publishing          |
+| `npm run preview`         | Preview the production build locally      |
+| `npm run lint`            | Check source code style and common errors |
+| `npm run validate:config` | Check configuration files                 |
+| `npm test`                | Run automated tests                       |
 
-- 只保留 `index_layout2` 这一种首页，删除 Blog / Showcase / 独立 Publications 页
-- 修复：`item.logo` 为空时渲染出空 `<img src="">`（alt 文本被挤成竖排）
-- 修复：论文数为 0 时仍渲染出只有标题的空卡片
-- 新增：`experience_card` 的 Academic Service 板块
+## Customize
 
-## 引用数显示
+Most site content can be updated through beginner-friendly JSON files. See
+[`config/README.md`](config/README.md) for a short editing guide.
 
-新模板通过 Semantic Scholar 拉取单篇论文的引用数：在论文的 front matter 里填
-`semantic_scholar_id`，前端会自动查询并显示。
+| Content                                            | File                                  |
+| -------------------------------------------------- | ------------------------------------- |
+| Site title, description, language, and footer name | `config/site.json`                  |
+| Profile and social links                           | `config/hero.json`                  |
+| Biography                                          | `config/about.json`                 |
+| News                                               | `config/news.json`                  |
+| Publications                                       | `config/publications.json`          |
+| Custom paper previews (optional)                   | `config/publication-previews.json`  |
+| Related Papers and Daily Papers (optional)         | `config/paper-recommendations.json` |
+| Experience                                         | `config/experience.json`            |
+| Education (optional)                               | `config/education.json`             |
+| Selected Awards (optional)                         | `config/awards.json`                |
+| Projects                                           | `config/projects.json`              |
+| Theme colors                                       | `config/theme.jsonc`                |
+| Images, résumé, logos, and video                 | `src/assets/`                       |
 
-原 academicpages 的 Google Scholar 爬虫（每日 cron + `google-scholar-stats`
-分支）已删除——新模板不读它的输出，且远端从未生成过该分支。需要总引用数徽章
-的话可以从 git 历史恢复：`git log --all -- google_scholar_crawler`。
+Education and Selected Awards are configurable and hidden by default. Replace the
+sample entries in their JSON files, then set `"enabled": true` to show either
+section before Selected Projects. Set `"enabled": false` to hide it without
+deleting its content; the corresponding navigation item is hidden as well.
+An empty `items` list also hides the section. See the
+[configuration examples](config/README.md#education-and-selected-awards).
 
-## 许可
+To show citation counts, set the Google Scholar social link (`"icon": "scholar"`) in `config/hero.json`. Remove that entry to disable citation counts.
 
-模板部分见 `LICENSE`（MIT）。内容与图片版权归左文彬所有；校徽为两校资产。
+Rebuild and redeploy after changing configuration on a published site.
+
+Paper previews provide five fixed templates selected with `template` in
+`config/publication-previews.json`: `basic`, `narrative`, `comparison`, `budget`,
+and `challenge`. Configure content, section labels, initial abstract expansion,
+and figure background blending without editing components. See the
+[template guide and examples](config/README.md#paper-preview-modals).
+
+## Project structure
+
+- `config/`: editable website content and theme settings; `config/schemas/` defines their validation rules.
+- `src/siteConfig.js`: shared configuration entry point and asset resolution.
+- `src/components/`: reusable interface components and paper previews.
+- `src/css/`: component styles and shared typography.
+- `src/hooks/`: shared interaction logic, including modal behavior and scroll locking.
+- `src/utils/`: shared utilities.
+- `src/assets/`: images, PDFs, logos, and video.
+- `scripts/`: configuration checks and regression tests.
+
+Content and theme settings are separated from presentation components. Update
+the configuration files for content changes, and the corresponding component
+and stylesheet for layout changes. Keep component-specific styles out of global
+stylesheets.
+
+## Deployment
+
+The included GitHub Actions workflow deploys the `main` branch to GitHub Pages.
+Lint, tests, and configuration/build checks must pass before deployment.
+
+1. Open **Settings → Pages** in your repository.
+2. Select **GitHub Actions** as the source.
+3. Push to `main`.
+
+For a custom domain, replace or remove `public/CNAME` and configure the same domain in the repository Pages settings.
+
+For a project URL such as `username.github.io/repository/`, remove `public/CNAME`
+and set `base` in `vite.config.js` to `/repository/` before deploying.
+Keep `base: '/'` for a custom domain or a `username.github.io` root site.
+
+## License
+
+The website code is available under the [MIT License](LICENSE).
+Personal content and media are excluded and may not be reused without permission;
+see [content and media terms](CONTENT-LICENSE.md).
+
+Third-party code and materials retain their respective licenses and copyright
+notices; this project's license does not override those terms.
+
+## Acknowledgements
+
+This project is derived from [LucyLing24/longling](https://github.com/LucyLing24/longling).

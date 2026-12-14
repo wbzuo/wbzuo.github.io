@@ -1,5 +1,0 @@
-# 导航栏。`name` 必须和页面 front matter 里的 navbar_title 一致，
-# 当前页才会高亮。现在只有一个首页。
-pages:
-- name: Home
-  url: /

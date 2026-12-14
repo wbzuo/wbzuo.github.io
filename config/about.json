@@ -1,0 +1,33 @@
+{
+  "paragraphs": [
+    [
+      { "text": "I am " },
+      { "text": "Wenbin Zuo (左文彬)", "strong": true },
+      { "text": ", a PhD student in Intelligent Science and Technology at " },
+      { "text": "Tongji University", "href": "https://www.tongji.edu.cn/" },
+      { "text": ", Shanghai, China, advised by " },
+      { "text": "Prof. Weiwei Guo (郭炜炜)", "href": "https://faculty.tongji.edu.cn/guoweiwei/zh_CN/index.htm" },
+      { "text": ", as a member of the LV Group. I received my B.S. in Software Engineering from " },
+      { "text": "Jiangxi University of Finance and Economics", "href": "https://www.jxufe.edu.cn/" },
+      { "text": " in 2025." }
+    ],
+    [
+      { "text": "My research interests span " },
+      { "text": "visual perception, neuro-symbolic computing, and human–computer interaction", "strong": true },
+      { "text": ", among related directions. I am broadly interested in intelligent systems that can perceive, reason, and interact with the world — in particular, how task-level symbolic reasoning can be grounded in perception that is noisy, costly and fallible." }
+    ],
+    [
+      { "text": "我是左文彬，" },
+      { "text": "同济大学", "href": "https://www.tongji.edu.cn/" },
+      { "text": "智能科学与技术专业在读博士生，导师为 " },
+      { "text": "郭炜炜", "href": "https://faculty.tongji.edu.cn/guoweiwei/zh_CN/index.htm" },
+      { "text": " 教授（LV Group）。2025 年本科毕业于" },
+      { "text": "江西财经大学", "href": "https://www.jxufe.edu.cn/" },
+      { "text": "软件工程专业。研究方向主要包括视觉感知、神经符号计算与人机交互等。如有学术合作意向，欢迎邮件联系。" }
+    ]
+  ],
+  "quote": {
+    "text": "Intelligent systems should perceive, reason, and interact with the real world.",
+    "author": "Research Vision"
+  }
+}
